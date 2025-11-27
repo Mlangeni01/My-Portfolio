@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Nduduzo Magasela — Portfolio</title>
+  <meta name="description" content="Portfolio of Nduduzo Magasela — Frontend developer. Hamba Eats project and other works." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#f97316;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      --card-pad:20px;
+      --max-w:960px;
+      --radius:14px;
+      --accent-2: #ffb86b;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(249,115,22,0.06), transparent 10%),
+        linear-gradient(180deg,#071025 0%, #071322 35%, #071322 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap { width:100%; max-width:var(--max-w); }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+
+    .brand {
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo {
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:22px;
+      color:#08111b;
+      box-shadow: 0 6px 18px rgba(249,115,22,0.14), inset 0 -6px 18px rgba(255,255,255,0.06);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    .top-actions {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.04);
+      color:var(--accent-2);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all .16s ease;
+      text-decoration:none;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+
+    main{display:grid;grid-template-columns:320px 1fr; gap:20px;}
+    @media (max-width:880px){ main{grid-template-columns:1fr} .logo{display:block} }
+
+    /* Sidebar card */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:var(--card-pad);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .profile {
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .avatar {
+      width:84px;height:84px;border-radius:12px;
+      background:linear-gradient(135deg,#0ea5ff, #7c3aed);
+      display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:white;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .meta h2{margin:0;font-size:20px}
+    .meta p{margin:0;color:var(--muted);font-size:13px}
+
+    .contact-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+    .contact-item{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+    .contact-item button{background:none;border:0;color:var(--accent-2);cursor:pointer;font-weight:700}
+
+    hr{border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);margin:16px 0;border-radius:4px}
+
+    .section-title{font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:700}
+    .skill {
+      margin-bottom:10px;
+    }
+    .skill .label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+    .bar {
+      height:10px;border-radius:999px;background:rgba(255,255,255,0.04);margin-top:6px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.02)
+    }
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+
+    .certs{display:flex;flex-direction:column;gap:8px}
+    .cert {background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;color:var(--muted);font-size:13px}
+
+    /* Main content */
+    .hero {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .headline h2{margin:0;font-size:22px}
+    .headline p{margin:6px 0 0;color:var(--muted)}
+
+    .projects-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:720px){ .projects-grid{grid-template-columns:1fr} }
+
+    .project {
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .project .title {display:flex;justify-content:space-between;align-items:center}
+    .project .desc{color:var(--muted);font-size:14px}
+    .project .meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:8px;background:#071322;border:1px solid rgba(255,255,255,0.02)}
+
+    .about, .goals {background:var(--card); padding:16px;border-radius:12px;margin-top:14px;border:1px solid rgba(255,255,255,0.02)}
+    .about p, .goals p{color:var(--muted);font-size:14px;line-height:1.5}
+
+    footer{margin-top:22px;color:var(--muted);font-size:13px;padding:18px;text-align:center}
+    /* small utilities */
+    .chip {background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent-2);font-size:13px}
+    .small {font-size:13px;color:var(--muted)}
+
+    /* mobile nav */
+    .mobile-nav{display:none}
+    @media (max-width:880px){
+      header{align-items:flex-start}
+      .mobile-nav{display:flex; gap:8px}
+      .top-actions{display:none}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+
+    <header>
+      <div class="brand" aria-label="brand">
+        <div class="logo" aria-hidden="true">NM</div>
+        <div>
+          <h1>Nduduzo Magasela</h1>
+          <p>Local favours, delivered fast — Frontend Developer</p>
+        </div>
+      </div>
+
+      <div class="top-actions" role="navigation" aria-label="top actions">
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn" href="#resume" id="downloadResume">Download Resume</a>
+      </div>
+
+      <div class="mobile-nav">
+        <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- SIDEBAR -->
+      <aside class="card" aria-label="sidebar profile">
+        <div class="profile">
+          <div class="avatar">ND</div>
+          <div class="meta">
+            <h2>Nduduzo Magasela <span class="small"> (24)</span></h2>
+            <p>Front End Developer — Ladysmith, KZN</p>
+          </div>
+        </div>
+
+        <div class="contact-list" style="margin-top:14px">
+          <div class="contact-item">
+            <span class="small">Phone:</span>
+            <button onclick="copyText('071 816 4239')">071 816 4239</button>
+          </div>
+          <div class="contact-item">
+            <span class="small">Email:</span>
+            <button onclick="copyText('magaselanduduzomduduzi@gmail.com')">magaselanduduzomduduzi@gmail.com</button>
+          </div>
+          <div class="contact-item">
+            <span class="small">GitHub:</span>
+            <a class="btn" href="https://github.com/Mlangeni01" target="_blank" rel="noopener">github.com/Mlangeni01</a>
+          </div>
+          <div class="contact-item">
+            <span class="small">Address:</span>
+            <span class="small">Ladysmith, KZN</span>
+          </div>
+        </div>
+
+        <hr />
+
+        <div>
+          <div class="section-title">Skills</div>
+
+          <div class="skill">
+            <div class="label"><span>HTML</span><span>90%</span></div>
+            <div class="bar"><i style="width:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>CSS</span><span>85%</span></div>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>JavaScript</span><span>75%</span></div>
+            <div class="bar"><i style="width:75%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>React (learning)</span><span>—</span></div>
+            <div class="bar"><i style="width:20%"></i></div>
+          </div>
+          <div style="height:10px"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="section-title">Certificates</div>
+          <div class="certs">
+            <div class="cert">Full Stack Development — FNB App Academy (2025)</div>
+            <div class="cert">AI in 4IR — University of Johannesburg</div>
+            <div class="cert">Cisco Networking Academy — Multiple certs (Networking, Security)</div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- MAIN -->
+      <section style="min-height:200px">
+        <div class="hero">
+          <div class="headline">
+            <h2>Front End Developer & Self-taught Coder</h2>
+            <p>I build fast, responsive web experiences using HTML, CSS and JavaScript. I’m the creator of <strong>Hamba Eats</strong> — a local food-ordering platform for Ladysmith.</p>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="chip">Available for freelance</div>
+            <div class="small">FNB App Academy • AI4IR (UJ)</div>
+          </div>
+        </div>
+
+        <div id="projects" class="section-title">Projects</div>
+        <div class="projects-grid" style="margin-top:10px;">
+
+          <article class="project" aria-labelledby="p1">
+            <div class="title">
+              <strong id="p1">Hamba Eats</strong>
+              <span class="chip">HTML • CSS • JS</span>
+            </div>
+            <div class="desc">A lightweight food-ordering web platform optimized for small towns. Customers browse menus, add to cart and place orders via WhatsApp. Built to be low-cost and easy to onboard restaurants.</div>
+            <div class="meta">Location: Ladysmith • Commission model: R30/order • Delivery fee: R40</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <a class="btn" href="#" onclick="openRepo('https://github.com/Mlangeni01')">View code</a>
+              <a class="btn" href="#" onclick="showDemo('Hamba Eats','15b Spinner Road, Ladysmith 3370')">Demo info</a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="p2">
+            <div class="title">
+              <strong id="p2">High School Web App</strong>
+              <span class="chip">HTML • CSS • JS</span>
+            </div>
+            <div class="desc">A school web app built to improve communication between teachers and students — announcements, schedules, and resources.</div>
+            <div class="meta">Built for local community use • Mobile-first design</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <a class="btn" href="#" onclick="openRepo('https://github.com/Mlangeni01')">View code</a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="p3">
+            <div class="title">
+              <strong id="p3">Other Work</strong>
+              <span class="chip">Freelance</span>
+            </div>
+            <div class="desc">Small business websites and landing pages built for local companies — design + implementation and GitHub management.</div>
+            <div class="meta">Technologies: HTML, CSS, JS, Git</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <a class="btn" href="#" onclick="openRepo('https://github.com/Mlangeni01')">Portfolio repo</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="about" style="margin-top:16px">
+          <div class="section-title">About Me</div>
+          <p>I’m a self-driven front-end developer and Full-Stack Development graduate from FNB App Academy (2025). I combine structured learning with practical project work, building solutions that serve local communities. I enjoy learning new tools and solving real problems — currently expanding my skills in React, backend basics (Express & MongoDB) and product design.</p>
+        </div>
+
+        <div class="goals" style="margin-top:12px">
+          <div class="section-title">Career Goals</div>
+          <p>Over the next 1–2 years I plan to grow into a capable full-stack developer, contribute to real product teams, and scale my Hamba Eats project into a fully operational local platform supporting restaurants and drivers in Ladysmith.</p>
+        </div>
+
+        <div id="resume" class="about" style="margin-top:12px">
+          <div class="section-title">Resume</div>
+          <p class="small">Download a full PDF resume (resume file should be uploaded to the same folder and named <code>Nduduzo_Magasela_Portfolio_Resume.pdf</code>).</p>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a class="btn" id="downloadResume2" href="Nduduzo_Magasela_Portfolio_Resume.pdf" download>Download Resume (PDF)</a>
+            <a class="btn" href="mailto:magaselanduduzomduduzi@gmail.com?subject=Hi%20Nduduzo">Email me</a>
+          </div>
+        </div>
+
+        <footer>
+          © <span id="year"></span> Nduduzo Magasela — Front End Developer • <span class="small">Ladysmith, KZN</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // small helpers
+    function copyText(value){
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(()=> alert('Copied: ' + value));
+      } else {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = value; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+        alert('Copied: ' + value);
+      }
+    }
+
+    function openRepo(url){
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function showDemo(title, info){
+      alert(title + "\\n\\n" + info);
+    }
+
+    // smooth scroll for header links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // resume download fallback: if file not present, show instruction
+    document.getElementById('downloadResume').addEventListener('click', e=>{
+      // this is a link to an internal anchor; user may upload resume later
+    });
+
+    // small accessibility: allow keyboard copy buttons
+    document.querySelectorAll('.contact-item button').forEach(btn=>{
+      btn.addEventListener('keydown', e=>{
+        if(e.key === 'Enter' || e.key === ' ') btn.click();
+      });
+    });
+  </script>
+</body>
+</html>
